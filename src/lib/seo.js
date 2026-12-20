@@ -95,7 +95,7 @@ export function productSchema(product, lang) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: product.name,
-    category: product.category,
+    category: product.categoryLabel || product.category,
     description: clamp(product.description, 400) || undefined,
     image: product.images?.length ? product.images.map(absolute) : [absolute()],
     brand: { '@type': 'Brand', name: 'AFTER OWL' },
@@ -112,7 +112,7 @@ function breadcrumbs(product) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Shop', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: product.category, item: `${SITE_URL}/#shop` },
+      { '@type': 'ListItem', position: 2, name: product.categoryLabel || product.category, item: `${SITE_URL}/#shop` },
       { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE_URL}/p/${product.key}` },
     ],
   };

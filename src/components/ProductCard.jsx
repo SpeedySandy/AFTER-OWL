@@ -73,7 +73,7 @@ export default function ProductCard({ product, onClick, bagItems = [] }) {
 
       <div className="card-body">
         <p className="card-category">
-          {category}
+          {product.categoryLabel || category}
           {hasVariants && <> · {variants.length} {t(variants.length === 1 ? 'card.option' : 'card.options').toLowerCase()}</>}
         </p>
         <h3 className="card-name">
