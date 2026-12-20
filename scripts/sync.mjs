@@ -58,7 +58,7 @@ async function listDriveFolder(id) {
   return out;
 }
 
-const IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
+const IMAGE_EXT = /\.(jpe?g|png|webp|avif)$/i; // sharp decodes AVIF via libheif
 
 async function autoPhotos(products) {
   const auto = {};
