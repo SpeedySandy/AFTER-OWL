@@ -89,10 +89,12 @@ export function bagTotal(lines) {
 /** The message that lands in WhatsApp (or an Instagram DM). */
 export function bagMessage(lines, { intro, outro, total, complete }) {
   const body = lines.map(line => {
-    const name = line.variant ? `${line.product.name} (${line.variant.name})` : line.product.name;
+    // Order messages keep the catalog (English) name so they match the inventory sheet.
+    const base = line.product.nameEn || line.product.name;
+    const name = line.variant ? `${base} (${line.variant.name})` : base;
     const price = line.price != null ? ` — ${line.price.toFixed(2).replace(/\.00$/, '')} €` : '';
     if (line.bundle) {
-      const pieces = line.bundle.items.map(p => `   – ${p.name}`).join('\n');
+      const pieces = line.bundle.items.map(p => `   – ${p.nameEn || p.name}`).join('\n');
       return `• ${line.qty}× ${name} (kit)${price}\n${pieces}`;
     }
     return `• ${line.qty}× ${name}${price}`;
