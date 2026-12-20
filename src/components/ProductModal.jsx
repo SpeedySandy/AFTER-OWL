@@ -89,7 +89,7 @@ export default function ProductModal({ product, products = [], sequence = [], ba
   const added = inBag(key, bagItems);
 
   const channel = WHATSAPP_NUMBER ? 'WhatsApp' : 'Instagram';
-  const interest = `Hey AFTER OWL 🦉 I'm interested in: ${name}${variant ? ` (${variant.name})` : ''}`;
+  const interest = `Hey AFTER OWL 🦉 I'm interested in: ${product.nameEn || name}${variant ? ` (${variant.name})` : ''}`;
   const askUrl = WHATSAPP_NUMBER
     ? whatsappUrl(interest)
     : `${INSTAGRAM_DM_URL}?text=${encodeURIComponent(interest)}`;
@@ -232,7 +232,7 @@ export default function ProductModal({ product, products = [], sequence = [], ba
               <p className="notify-text">{t('product.notifyText', { name })}</p>
               <SignupForm
                 list="restock"
-                product={name}
+                product={product.nameEn || name}
                 cta={t('product.notifyCta')}
                 done={t('product.notifyDone')}
                 compact

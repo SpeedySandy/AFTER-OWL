@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useProducts } from './hooks/useProducts.js';
 import { sortCategories, sortProducts } from './lib/products.js';
+import { localizeProducts } from './data/catalog-i18n.js';
 import { norm } from './lib/sheet.js';
 import { useSavedList } from './hooks/useSaved.js';
 import { useBag, useRecent } from './hooks/useStore.js';
@@ -72,11 +73,12 @@ export default function App() {
   const { products: rawProducts, source, updatedAt, error } = useProducts();
 
   const products = useMemo(() => {
+    const local = localizeProducts(rawProducts, lang);
     const limited = findCollection('limited-editions');
-    if (!limited) return rawProducts;
+    if (!limited) return local;
     const keys = new Set(collectionProducts(rawProducts, limited).map(p => p.key));
-    return rawProducts.map(p => (keys.has(p.key) ? { ...p, limited: true } : p));
-  }, [rawProducts]);
+    return local.map(p => (keys.has(p.key) ? { ...p, limited: true } : p));
+  }, [rawProducts, lang]);
 
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');

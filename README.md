@@ -38,6 +38,7 @@ the sheet directly.
 | `src/config.js` → `LOW_STOCK_THRESHOLD` | when "Only N left" appears. Reads real stock; never invents a number. |
 | `src/config.js` → `FORMSPREE_FORM_ID` | turns on the newsletter and back-in-stock forms. Empty = both hidden. |
 | `src/i18n/en.js` / `es.js` / `de.js` | interface words — buttons, labels, errors. Missing keys fall back to English. |
+| `src/data/catalog-i18n.js` | Spanish and German product names, descriptions and materials. Add a new product here after adding it to `catalog.json`. |
 | `src/data/content.js` | editorial copy: the intro under each category and collection, and the care notes. EN/ES/DE in one place. |
 | `src/data/guides.js` | the guide pages. A guide is a title, an intro and sections of product keys — anything that leaves the sheet vanishes from the guide on its own. |
 | `src/data/synonyms.js` | multilingual search terms, so "espejo" and "Spiegel" find the mirrors. |
@@ -83,9 +84,12 @@ Every product has a real URL: `/p/<product-key>`.
 ## Languages
 
 English, Spanish and German, switchable in the header and the footer. The choice
-is remembered per device and carried in `?lang=`. Product names and descriptions
-come from the sheet and the catalog, so those stay in whatever language they were
-written in.
+is remembered per device and carried in `?lang=`. Product names, descriptions,
+materials and variant labels are translated in `src/data/catalog-i18n.js`, keyed by
+product key; a product with no entry there shows its English copy from
+`catalog.json`. WhatsApp order messages always use the English catalog name so they
+match the sheet. Sizes, weights and variant options (from the sheet) are not
+translated.
 
 ## Deploying
 
