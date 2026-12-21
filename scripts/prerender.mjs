@@ -21,13 +21,16 @@ import { clamp } from '../src/lib/text.js';
 import { GUIDES, guideItems } from '../src/data/guides.js';
 import { LEGAL_DOCS, legalEnabled } from '../src/data/legal.js';
 import { pick } from '../src/data/content.js';
-import { localizeProducts, categoryLabel } from '../src/data/catalog-i18n.js';
+import { localizeProducts, categoryLabel, registerProductCopy } from '../src/data/catalog-i18n.js';
+import { PRODUCT_COPY } from '../src/data/product-copy.js';
 import { sortCategories } from '../src/lib/products.js';
 import { CATEGORY_INTROS } from '../src/data/content.js';
 import { WHATSAPP_NUMBER, INSTAGRAM_HANDLE } from '../src/config.js';
 import en from '../src/i18n/en.js';
 import es from '../src/i18n/es.js';
 import de from '../src/i18n/de.js';
+
+registerProductCopy(PRODUCT_COPY);
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dist = path.join(root, 'dist');

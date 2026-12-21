@@ -216,7 +216,7 @@ h3 { font-size: 1.15rem; font-weight: 600; }
 }
 .chip:hover { border-color: var(--line-strong); color: var(--text); }
 .chip.is-active { background: var(--text); color: #0a0a0a; border-color: var(--text); }
-.chip-count { font-size: var(--text-min); opacity: 0.6; }
+.chip-count { font-size: var(--text-min); opacity: 0.75; }
 .chip-collection { font-size: var(--text-min); letter-spacing: 0.04em; }
 .chip-saved { flex: none; }
 .chip-saved svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
@@ -512,7 +512,7 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
 }
 
 @media (max-width: 900px) {
-  .about-intro, .contact-inner { grid-template-columns: 1fr; }
+  .about-intro, .contact-inner { grid-template-columns: minmax(0, 1fr); }
   .about-hero { max-width: 520px; }
   .tiles { grid-template-columns: repeat(3, 1fr); }
   .tile:first-child { grid-column: span 3; aspect-ratio: 21 / 9; }
@@ -609,6 +609,17 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
 
 @media (max-width: 420px) {
   .nav-hide-xs { display: none; }
+  /* Phones (360–414px wide): the header has to fit logo, language, bag and menu
+     without pushing the page wider than the screen. */
+  .header-inner { gap: 8px; }
+  .brand { min-width: 0; }
+  .brand-name { font-size: 0.85rem; letter-spacing: 0.08em; }
+  .nav { gap: 8px; }
+  .lang-btn { padding: 0 9px; }
+  .lang-btn .lang-flag, .lang-btn .lang-caret { display: none; }
+}
+@media (max-width: 340px) {
+  .brand-text { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -677,19 +688,24 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
   display: flex; flex-direction: column; width: min(420px, 100%); height: 100%;
   background: var(--bg-2); border-left: 1px solid var(--line-strong);
   animation: slide-in 0.28s var(--ease);
+  /* The whole drawer scrolls as one: on phones the footer (total, note, send)
+     is taller than the space left, and a scrolling list squeezed the bag's own
+     pieces down to nothing. */
+  overflow-y: auto; overscroll-behavior: contain;
 }
 @keyframes fade { from { opacity: 0; } }
 @keyframes slide-in { from { transform: translateX(100%); } }
 .drawer-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 20px var(--gutter); border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 1; background: var(--bg-2);
 }
 .drawer-head h2 { font-size: 1.25rem; }
 .drawer-close { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-strong); }
 .drawer-close svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 .drawer-empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 40px var(--gutter); text-align: center; color: var(--text-2); }
 .drawer-empty-title { font: 600 1.1rem var(--font-display); color: var(--text); }
-.drawer-list { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 8px var(--gutter); }
+.drawer-list { flex: 1 0 auto; list-style: none; margin: 0; padding: 8px var(--gutter); }
 .drawer-line { display: flex; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
 .drawer-thumb { flex: none; width: 68px; height: 68px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
 .drawer-line-body { flex: 1; min-width: 0; }
@@ -827,7 +843,7 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
 .event-place { font-size: 0.85rem; color: var(--muted); }
 .event-link { flex: none; font-size: 0.82rem; color: var(--cyan); }
 .events-none { color: var(--text-2); }
-.events-none a { color: var(--cyan); }
+.events-none a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 .events-past { margin-top: 26px; }
 .events-past-title { font: 600 var(--text-min)/1 var(--font-display); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
 .events-past ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.88rem; color: var(--text-2); }
@@ -1251,7 +1267,7 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
 .welcome-title { font: 700 1.1rem/1.25 var(--font-display); color: var(--text); margin-bottom: 8px; }
 .welcome-text { display: grid; gap: 8px; color: var(--text-2); font-size: 0.92rem; line-height: 1.5; }
 .welcome-text strong { color: var(--text); }
-.welcome-text a { color: var(--cyan); }
+.welcome-text a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 .welcome-btn { width: 100%; margin-top: 14px; min-height: 46px; }
 @media (max-width: 720px) { .welcome { left: 10px; right: 10px; width: auto; bottom: calc(86px + env(safe-area-inset-bottom)); } }
 

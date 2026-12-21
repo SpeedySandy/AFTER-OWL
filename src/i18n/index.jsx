@@ -1,19 +1,24 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import en from './en.js';
-import es from './es.js';
-import de from './de.js';
+import { LOCALES, isLoaded, loadLanguage } from './load.js';
 
 // ─── Languages ──────────────────────────────────────────────────────────────
-// Adding a fourth language = drop a file next to this one and add it here.
-// Missing keys fall back to English, so a half-finished translation is safe.
-export const LOCALES = { en, es, de };
-export const LANGS = Object.keys(LOCALES);
+// Adding a fourth language = drop a file next to this one, add it to the
+// loaders in load.js and to LANG_META here. Missing keys fall back to English,
+// so a half-finished translation is safe.
+/** Name and flag for the switcher, without loading the whole dictionary. */
+export const LANG_META = {
+  en: { name: 'English', flag: '🇬🇧', htmlLang: 'en' },
+  es: { name: 'Español', flag: '🇪🇸', htmlLang: 'es' },
+  de: { name: 'Deutsch', flag: '🇩🇪', htmlLang: 'de' },
+};
+export const LANGS = Object.keys(LANG_META);
 export const DEFAULT_LANG = 'en';
+export { loadLanguage };
 
 const STORAGE_KEY = 'ao_lang';
 
 /** ?lang=de → localStorage → browser language → English. */
-function detectLang() {
+export function detectLang() {
   try {
     const fromUrl = new URLSearchParams(window.location.search).get('lang');
     if (fromUrl && LANGS.includes(fromUrl)) return fromUrl;
@@ -40,10 +45,17 @@ function fill(template, vars) {
 const I18nContext = createContext(null);
 
 export function I18nProvider({ children }) {
-  const [lang, setLangState] = useState(detectLang);
+  // main.jsx loads the detected language before the first render; if that
+  // failed, start in English.
+  const [lang, setLangState] = useState(() => {
+    const detected = detectLang();
+    return isLoaded(detected) ? detected : DEFAULT_LANG;
+  });
 
-  const setLang = useCallback(next => {
+  const setLang = useCallback(async next => {
     if (!LANGS.includes(next)) return;
+    await loadLanguage(next);
+    if (!isLoaded(next)) return;
     try { localStorage.setItem(STORAGE_KEY, next); } catch {}
     setLangState(next);
     // keep ?lang= in the URL so a shared link carries the language
@@ -54,7 +66,7 @@ export function I18nProvider({ children }) {
   }, []);
 
   useEffect(() => {
-    document.documentElement.lang = LOCALES[lang]?.meta?.htmlLang || lang;
+    document.documentElement.lang = LANG_META[lang]?.htmlLang || lang;
   }, [lang]);
 
   const value = useMemo(() => {

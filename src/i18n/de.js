@@ -254,7 +254,7 @@ export default {
   ugc: {
     eyebrow: 'Draußen unterwegs',
     title: 'Gesichtet bei der Crew',
-    text: 'Markiere @after.owl.shop und dein Foto landet vielleicht hier.',
+    text: 'Markiere @after.owl.shop oder nutz #TestedBySpeedySandy und dein Foto landet vielleicht hier.',
     cta: 'Mehr auf Instagram',
   },
 
@@ -267,23 +267,23 @@ export default {
   about: {
     readMore: 'Die ganze Geschichte lesen',
     eyebrow: 'Über uns',
-    titleA: 'AFTER OWL ONLINE SHOP',
+    titleA: 'DAS IST DIE EULE',
     titleB: 'GEAR UP. OWL STYLE.',
-    lead: 'Von Underground-Raves bis zum Sonnenaufgang auf dem Gipfel – Gear Up, Owl Style.',
+    lead: 'Von Underground-Raves bis zum Sonnenaufgang auf dem Gipfel. Gear up, owl style.',
     missionLabel: 'Unsere Mission',
     mission:
-      '„Abenteuerlustige Seelen und Nachteulen mit verlässlichem, aufregendem Gear für jede Reise auszustatten – von Underground-Raves bis zum Sonnenaufgang auf dem Gipfel."',
+      '„Gear, das die Nacht übersteht und im Morgengrauen noch funktioniert – zu Preisen, die sich die ganze Crew leisten kann.“',
     findTitle: 'Was dich erwartet',
     shopPieces: '{count} {noun} ansehen',
     promiseTitle: 'Unser Versprechen',
-    promise1: 'Jedes Teil wird im Einsatz getestet, bevor es in den Shop kommt – kein Hype, nur ehrliches Gear, das funktioniert.',
+    promise1: 'Jedes Teil muss den OG-AFTER-OWL-Test bestehen, bevor es reinkommt. Was kein Festivalwochenende übersteht, kommt nicht in den Shop. Kein Hype, nur ehrliches Gear, das funktioniert.',
     promise2:
-      'Gemacht für Nachtschwärmer, Sonnenaufgangsjäger und neugierige Entdecker steht AFTER OWL für Weisheit, Echtheit und Bewegung – ein Symbol für eine Freiheit, die nie schläft.',
+      'Gemacht für Dancefloor-Träumer, Sonnenaufgangsjäger und neugierige Entdecker: für alle, die noch wach sind, wenn die anderen längst heim sind – und am nächsten Morgen als Erste wieder auf dem Trail.',
     storyTitle: 'Unsere Story',
     story1:
-      'AFTER OWL ist mehr als ein Shop – es ist ein Lebensgefühl für alle, die rund um die Uhr unterwegs sind. Entstanden aus Ravekultur, Outdoor-Abenteuer und cleveren Ideen, kuratieren wir hochwertiges, bezahlbares Gear für alle, die nachts tanzen und im Morgengrauen den Horizont jagen.',
-    story2:
       'Angefangen hat alles mit Festival-Gear, das am zweiten Tag aufgab, und dem falschen Werkzeug auf der falschen Wanderung. Also hat die OG AFTER OWL angefangen, Gear aufzutreiben (und selbst zu bauen), das die Nacht wirklich übersteht und im Morgengrauen noch funktioniert.',
+    story2:
+      'Hinter den Decks heißt die OG AFTER OWL DJ Speedy Sandy. Jedes Teil fährt erst mal mit zu den Sets: Berliner Techno-Wochenenden, Amsterdamer House-Nächte, fünftägige Festivalmissionen. Daher kommt #TestedBySpeedySandy.',
     story3:
       'Der Name sagt alles. Die Nachteule lebt auf Underground-Dancefloors und nächtlichen Festivalwiesen. Das After ist alles, was danach kommt: die Afterhour, die Wanderung im Sonnenaufgang, das nächste Abenteuer. Deshalb ist jedes Stück draußen getestet und nachts vertraut: funktional, robust und mit Charakter.',
     heroAlt: 'Die grün leuchtende AFTER-OWL-Discoeule vor einer lasererleuchteten DJ-Booth',
@@ -308,7 +308,7 @@ export default {
       },
       {
         title: 'Gemacht für die Crew',
-        text: 'Freche Designs, faire Preise und eine Community, die bei Pop-ups, Partys und Festivalcamps auftaucht.',
+        text: 'Freche Designs, faire Preise und eine Crew, die bei Pop-ups, Partys und Festivalcamps auftaucht.',
       },
     ],
   },

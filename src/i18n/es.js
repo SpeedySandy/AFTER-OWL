@@ -254,7 +254,7 @@ export default {
   ugc: {
     eyebrow: 'Por ahí fuera',
     title: 'Visto en la crew',
-    text: 'Etiqueta a @after.owl.shop y tu foto puede acabar aquí.',
+    text: 'Etiqueta a @after.owl.shop o usa #TestedBySpeedySandy y tu foto puede acabar aquí.',
     cta: 'Ver más en Instagram',
   },
 
@@ -267,23 +267,23 @@ export default {
   about: {
     readMore: 'Leer toda la historia',
     eyebrow: 'Nosotros',
-    titleA: 'TIENDA ONLINE AFTER OWL',
+    titleA: 'CONOCE AL BÚHO',
     titleB: 'EQUÍPATE. ESTILO BÚHO.',
-    lead: 'De las raves underground a los amaneceres en la montaña: equípate, estilo búho.',
+    lead: 'De las raves underground a los amaneceres en la montaña. Equípate, estilo búho.',
     missionLabel: 'Nuestra misión',
     mission:
-      '«Dar a las almas aventureras y a los búhos nocturnos material fiable y con carácter para cada viaje: de las raves underground a los amaneceres en la montaña.»',
+      '«Material que sobrevive a la noche y sigue funcionando al amanecer, a precios que toda la crew se puede permitir.»',
     findTitle: 'Lo que vas a encontrar',
     shopPieces: 'Ver {count} {noun}',
     promiseTitle: 'Nuestra promesa',
-    promise1: 'Cada pieza se prueba sobre el terreno antes de entrar en la tienda: sin humo, solo material honesto que funciona.',
+    promise1: 'Cada pieza tiene que pasar el test del OG AFTER OWL antes de entrar. Si no aguanta un fin de semana de festival, no entra en la tienda. Sin humo, solo material honesto que funciona.',
     promise2:
-      'Pensado para soñadores nocturnos, cazadores de amaneceres y exploradores curiosos, AFTER OWL representa sabiduría, autenticidad y movimiento: un símbolo de libertad que nunca duerme.',
+      'Pensado para soñadores de pista, cazadores de amaneceres y exploradores curiosos: los que siguen despiertos cuando todo el mundo se ha ido a casa y los primeros en volver al sendero a la mañana siguiente.',
     storyTitle: 'Nuestra historia',
     story1:
-      'AFTER OWL es más que una tienda: es un estilo de vida para quien explora 24/7. Nace de la mezcla entre cultura rave, aventura al aire libre e ingenio, y selecciona material de calidad y asequible para quienes bailan toda la noche y persiguen horizontes al amanecer.',
-    story2:
       'Todo empezó con material de festival que se rendía el segundo día y con las herramientas equivocadas en las rutas equivocadas. Así que el OG AFTER OWL empezó a buscar (y a fabricar) material que de verdad sobrevive a la noche y sigue funcionando al amanecer.',
+    story2:
+      'En la cabina, el OG AFTER OWL se llama DJ Speedy Sandy. Cada pieza lo acompaña primero a los bolos: fines de semana de techno en Berlín, noches de house en Ámsterdam, misiones de festival de cinco días. De ahí viene #TestedBySpeedySandy.',
     story3:
       'El nombre lo dice todo. El búho nocturno vive en las pistas underground y en los campos de festival de madrugada. El after es todo lo que viene después: las afterhours, la caminata al amanecer, la siguiente aventura. Por eso cada pieza está probada en la naturaleza y es de confianza en la noche: funcional, resistente y con personalidad.',
     heroAlt: 'El búho disco de AFTER OWL brillando en verde frente a una cabina de DJ iluminada por láseres',
@@ -308,7 +308,7 @@ export default {
       },
       {
         title: 'Hecho para la crew',
-        text: 'Diseños con guasa, precios justos y una comunidad que aparece en pop-ups, fiestas y campamentos de festival.',
+        text: 'Diseños con guasa, precios justos y una crew que aparece en pop-ups, fiestas y campamentos de festival.',
       },
     ],
   },

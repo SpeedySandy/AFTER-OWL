@@ -69,7 +69,7 @@ export default function About({ collections = [], onCollection }) {
           <p>{t('about.promise1')}</p>
           <p>{t('about.promise2')}</p>
         </div>
-        <div className="pillars">
+        <div className="pillars" tabIndex={0}>
           {pillars.map((p, i) => (
             <article key={p.title} className="pillar">
               <span className="pillar-icon" aria-hidden="true"><Icon name={PILLAR_ICONS[i] || 'first-light'} size="lg" /></span>
