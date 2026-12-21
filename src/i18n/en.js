@@ -255,7 +255,7 @@ export default {
   ugc: {
     eyebrow: 'Out in the wild',
     title: 'Spotted on the crew',
-    text: 'Tag @after.owl.shop and your shot might land here.',
+    text: 'Tag @after.owl.shop or use #TestedBySpeedySandy and your shot might land here.',
     cta: 'See more on Instagram',
   },
 
@@ -268,25 +268,25 @@ export default {
   about: {
     readMore: 'Read the whole story',
     eyebrow: 'About',
-    titleA: 'AFTER OWL ONLINE SHOP',
+    titleA: 'MEET THE OWL',
     titleB: 'GEAR UP. OWL STYLE.',
-    lead: 'From underground raves to mountaintop sunrises — Gear Up, Owl Style.',
+    lead: 'From underground raves to mountaintop sunrises. Gear up, owl style.',
     missionLabel: 'Our Mission',
     mission:
-      '“To empower adventurous souls and night owls with reliable, exciting gear for every journey — from underground raves to mountaintop sunrises.”',
+      '“Gear that survives the night and still works at sunrise, at prices the whole crew can afford.”',
     findTitle: 'What You’ll Find',
     shopPieces: 'Shop {count} {noun}',
     promiseTitle: 'Our Promise',
-    promise1: 'Every item is field-tested before it makes the cut — no hype, just honest gear that works.',
+    promise1: 'Every piece has to pass the OG AFTER OWL test before it makes the cut. If it can’t survive a festival weekend, it doesn’t make the shop. No hype, just honest gear that works.',
     promise2:
-      'Built for nightlife dreamers, sunrise seekers, and curious explorers, AFTER OWL stands for wisdom, authenticity, and movement — a symbol of freedom that never sleeps.',
+      'Made for dancefloor dreamers, sunrise chasers and curious explorers: the ones still up when everyone else went home, and the first ones back out on the trail the morning after.',
     storyTitle: 'Our Story',
     story1:
-      'AFTER OWL is more than a shop — it’s a lifestyle for the 24/7 explorer. Born from the fusion of rave culture, outdoor adventure, and smart innovation, we curate high-quality, affordable gear for those who dance all night and chase horizons by dawn.',
-    story2:
       'It all started with festival gear that gave up on day two and the wrong tools on the wrong hikes. So the OG AFTER OWL started hunting down (and making) gear that actually survives the night and still works at sunrise.',
+    story2:
+      'On the decks, the OG AFTER OWL goes by DJ Speedy Sandy. Every piece rides along to the sets first: Berlin techno weekends, Amsterdam house nights, five-day festival missions. That’s where #TestedBySpeedySandy comes from.',
     story3:
-      'The name says it all. The night owl thrives on underground dancefloors and late-night festival fields. The after is everything that follows: the afterhours, the sunrise hike, the next adventure. That’s why every piece in our collection is tested in the wild and trusted in the night: functional, durable, and full of personality.',
+      'The name says it all. The night owl thrives on underground dancefloors and late-night festival fields. The after is everything that follows: the afterhours, the sunrise hike, the next adventure. That’s why every piece in our collection is tested in the wild, trusted in the night: functional, durable, and full of personality.',
     heroAlt: 'The AFTER OWL disco owl glowing green in front of a laser-lit DJ booth',
     popupAlt: 'AFTER OWL pop-up store, photo {n}',
     whereTitle: 'Where to Buy',
@@ -309,7 +309,7 @@ export default {
       },
       {
         title: 'Made for the crew',
-        text: 'Cheeky designs, fair prices and a community that shows up at pop-ups, parties and festival camps.',
+        text: 'Cheeky designs, fair prices and a crew that shows up at pop-ups, parties and festival camps.',
       },
     ],
   },
