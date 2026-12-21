@@ -1,5 +1,5 @@
 {
-  "_readme": "Real buyer reviews only — copy them verbatim from the Etsy shop reviews page, with the reviewer's Etsy display name. Never write these yourself: they are shown as genuine customer words and the site also declares them to Google. An empty list hides the whole section, which is the safe default.",
+  "_readme": "Real buyer reviews only — copy them verbatim, with the reviewer's display name. The current three came from the former Etsy shop (now closed); the 'from our old Etsy shop' label in src/i18n is only true for those. Never write these yourself: they are shown as genuine customer words and the site also declares them to Google. An empty list hides the whole section, which is the safe default.",
   "reviews": [
     {
       "author": "Anni",

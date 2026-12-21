@@ -262,7 +262,7 @@ export default {
   reviews: {
     eyebrow: 'What the crew says',
     title: 'Straight from the buyers',
-    source: 'via Etsy',
+    source: 'from our old Etsy shop',
   },
 
   about: {
@@ -384,8 +384,8 @@ export default {
         a: 'Both. Online, you order straight from this site via WhatsApp or Instagram; offline, we set up pop-ups at parties, retreats and festival camps around Barcelona — check Instagram for the next date, or ask us directly.',
       },
       {
-        q: 'Is AFTER OWL still on Etsy?',
-        a: 'Our Etsy shop is paused for now. Everything you see here can still be ordered directly: add it to the bag and send it over on WhatsApp, or DM us on Instagram.',
+        q: 'Can I still buy AFTER OWL on Etsy?',
+        a: 'No, our Etsy shop is closed for good, so any AFTER OWL listing you find there isn’t us. Everything you see here can be ordered directly: add it to the bag and send it over on WhatsApp, or DM us on Instagram.',
       },
       {
         q: 'How does the bag work if there’s no checkout?',
