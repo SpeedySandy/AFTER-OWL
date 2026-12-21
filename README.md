@@ -33,7 +33,7 @@ the sheet directly.
 | --- | --- |
 | `src/data/events.json` | pop-ups and markets, on the site and in the hero banner. Past dates move themselves. |
 | `src/data/social.json` | the "Out in the wild" Instagram strip. Empty = section hidden. |
-| `src/data/reviews.json` | buyer reviews. **Copy real buyer reviews verbatim** (the current three are from the former Etsy shop) — empty = section hidden. |
+| `src/data/reviews.json` | buyer reviews. **Copy real buyer reviews verbatim** (the current three came from earlier buyers) — empty = section hidden. |
 | `src/config.js` → `NEW_PRODUCT_KEYS` | which products show a "New in" badge. Nothing expires on its own. |
 | `src/config.js` → `LOW_STOCK_THRESHOLD` | when "Only N left" appears. Reads real stock; never invents a number. |
 | `src/config.js` → `FORMSPREE_FORM_ID` | turns on the newsletter and back-in-stock forms. Empty = both hidden. |
@@ -68,7 +68,48 @@ customer. Marketing copy is generated; measurements are measured.
 There is no checkout and there isn't meant to be one. The **owl bag** collects
 pieces with variants and quantities, and turns them into a single ready-written
 WhatsApp message. Everything stays in the visitor's browser until they press
-send. The Etsy shop is paused (Sept 2026), so WhatsApp and Instagram DMs are the only ordering channels; the "Etsy Shop Online" sheet column is no longer read.
+send. WhatsApp and Instagram DMs are the only ordering channels; the old "Etsy Shop Online" sheet column is not read. There is no Etsy shop any more: don't link to it or plan around it.
+
+## Getting found: product feeds
+
+Every build also writes product feeds that the Google Shopping tab, Instagram
+and Facebook shops/product tags, and Pinterest all read (RSS 2.0 with `g:`
+fields, one per language):
+
+| Feed | Links to |
+| --- | --- |
+| `https://afterowl.shop/feeds/products.xml` | `/p/<key>` (English) |
+| `https://afterowl.shop/feeds/products-es.xml` | `/es/p/<key>` |
+| `https://afterowl.shop/feeds/products-de.xml` | `/de/p/<key>` |
+
+Add a feed URL once as a *scheduled fetch* in Google Merchant Center, Meta
+Commerce Manager or Pinterest; the nightly deploy keeps it current. Price and
+stock come from the sheet snapshot. Variants become one item each, grouped by
+product. Feed photos are JPEG copies (Meta takes no WebP) in `/feeds/img/`.
+`npm run feed` prints what was left out and why (no photo of at least 500 px).
+
+Google and Meta ban anything that reads as drug paraphernalia in shopping
+listings, and one rejected item can freeze the whole account. So
+`FEED_EXCLUDE_CATEGORIES` and `FEED_EXCLUDE_KEYS` in `src/config.js` keep a
+conservative set of pieces on the website but off every feed.
+
+## Which link brought the order?
+
+Orders arrive in WhatsApp, so the site tags the message instead of tracking
+anyone. Put `?ref=` on every link you post:
+
+```
+afterowl.shop/?ref=ig-bio         Instagram bio
+afterowl.shop/?ref=ig-story       a story link sticker
+afterowl.shop/p/fire-leash?ref=flyer   a QR code on a flyer
+```
+
+The first page of a visit remembers the tag for that tab only (no cookie, gone
+when the tab closes) and every ready-written WhatsApp message ends with
+`(via ig-bio)`. Without a tag, Instagram, Google, Facebook and a few others
+are recognised from the referrer. Cloudflare Web Analytics already counts the
+visits per referrer; the tag ties a visit to an actual order. See
+`src/lib/source.js`.
 
 ## URLs and SEO
 

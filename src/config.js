@@ -9,6 +9,8 @@
 // Selling Price, Stock Qty. Buying prices, margins and supplier
 // links are ignored and never shipped to the website.
 
+import { withSource } from './lib/source.js';
+
 export const SHEET_ID = '1VYoB5rz-ICyDNLB8YIqZOPkhZPpUqHq0H9ffJxU_INc';
 
 // Tab names inside the sheet (must match exactly).
@@ -32,8 +34,12 @@ export const INSTAGRAM_DM_URL = `https://ig.me/m/${INSTAGRAM_HANDLE}`;
 // International format, digits only (e.g. Spain +34 612 345 678 → '34612345678').
 // Leave empty to hide all WhatsApp buttons.
 export const WHATSAPP_NUMBER = '34625667136';
-export const whatsappUrl = text =>
-  `https://wa.me/${WHATSAPP_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+// Every ready-written message ends with "(via instagram)" etc. when the visit
+// came from a tagged link or a known referrer — see src/lib/source.js.
+export const whatsappUrl = text => {
+  const body = withSource(text);
+  return `https://wa.me/${WHATSAPP_NUMBER}${body ? `?text=${encodeURIComponent(body)}` : ''}`;
+};
 
 // How often an open page re-checks the sheet (ms)
 export const REFRESH_INTERVAL = 5 * 60 * 1000;
@@ -86,3 +92,19 @@ export const LOW_STOCK_THRESHOLD = 3;
 // Keys are the ones in src/data/catalog.json (auto rows use "auto-<slugified-name>").
 // Clear this list when a drop stops being new — nothing expires on its own.
 export const NEW_PRODUCT_KEYS = [];
+
+// ─── Product feeds (Google Shopping, Instagram/Facebook, Pinterest) ──────────
+// scripts/feed.mjs writes dist/feeds/products.xml (+ -es, -de) on every build.
+// Google and Meta both ban "drug paraphernalia" in shopping listings and judge
+// it by product, title and photo, not by the description. One rejected item can
+// put the whole merchant account under review, so the feeds start with a
+// conservative set: whole categories and single pieces below stay on the
+// website but are left out of every feed. Loosen this one piece at a time if a
+// platform approves the rest — not before.
+export const FEED_EXCLUDE_CATEGORIES = [
+  'Tubes', 'Sets', 'Cards', 'Dispenser', 'Spoons', 'Tools', 'Mirror', 'Secret Stash',
+];
+export const FEED_EXCLUDE_KEYS = [
+  'illegal-stuff-pouch', 'smuggling-sunshine-tote', 'agent-khole-cap', 'trip-stopper',
+  'keta-pan-plate', 'keta-horse-plate', 'keta-horse-mirror', 'powder-rangers-card',
+];
