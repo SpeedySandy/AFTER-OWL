@@ -4,7 +4,8 @@ import { useI18n } from '../i18n/index.jsx';
 const stars = n => '★★★★★'.slice(0, Math.max(0, Math.min(5, Math.round(n))));
 
 /**
- * Real Etsy reviews, copied verbatim into src/data/reviews.json.
+ * Real buyer reviews, copied verbatim into src/data/reviews.json (the current
+ * ones come from the former Etsy shop, which is closed).
  * Ships empty on purpose: an invented testimonial is a lie to a customer, and
  * a fake rating in structured data is something Google penalises shops for.
  */
