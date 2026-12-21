@@ -27,7 +27,7 @@ export default function LanguageSwitcher({ compact = false }) {
         aria-haspopup="listbox"
         aria-label={t('nav.language')}
       >
-        <span aria-hidden="true">{LOCALES[lang].meta.flag}</span>
+        <span className="lang-flag" aria-hidden="true">{LOCALES[lang].meta.flag}</span>
         <span className="lang-code">{lang.toUpperCase()}</span>
         <svg viewBox="0 0 24 24" className="lang-caret" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
