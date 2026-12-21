@@ -428,7 +428,7 @@ console.log('prerender: homepage written for EN/ES/DE');
     `- ${en.product.shipping}`,
     `- ${en.product.returns}`,
     '- Ordering: add pieces to the bag on afterowl.shop and send it as one WhatsApp message, or DM on Instagram. Availability, total and shipping are confirmed in the chat; nothing is charged on the site.',
-    '- The Etsy shop is paused; afterowl.shop is the place to order.',
+    '- AFTER OWL no longer sells on Etsy; afterowl.shop is the place to order.',
     '- The site is in English, Spanish (/es/) and German (/de/). Stock and prices change daily; the product page is the source of truth.',
     '',
     '## Guides',
