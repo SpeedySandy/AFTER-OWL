@@ -30,7 +30,7 @@ export const GUIDES = [
           es: 'Todo lo pequeño acaba saliéndose del bolsillo. Atarlo a la trabilla del pantalón es el seguro más barato de la tienda.',
           de: 'Alles Kleine verlässt irgendwann die Tasche. Es an der Gürtelschlaufe zu befestigen ist die günstigste Versicherung im Shop.',
         },
-        keys: ['fire-leash', 'pocket-wristband', 'hanging-loop-rope', 'gangsta-id-sleeve'],
+        keys: ['fire-leash', 'pocket-wristband', 'candy-purse', 'auto-keyring-don-t-follow-me-i-m-lost-too'],
       },
       {
         title: { en: 'Heat and water', es: 'Calor y agua', de: 'Hitze und Wasser' },
@@ -48,7 +48,7 @@ export const GUIDES = [
           es: 'La batería del móvil se agota a medianoche del segundo día. Algo con pila propia no es opcional.',
           de: 'Der Handyakku ist am zweiten Tag um Mitternacht leer. Etwas mit eigener Batterie ist nicht optional.',
         },
-        keys: ['owl-headlamp', 'led-torch', 'led-spot-light', 'touch-bag-light'],
+        keys: ['owl-headlamp', 'touch-bag-light'],
       },
       {
         title: { en: 'Carrying it', es: 'Llevarlo encima', de: 'Alles tragen' },
@@ -82,7 +82,7 @@ export const GUIDES = [
           es: 'Todo lo que tira de la batería de la furgo es una decisión. Lo que lleva la suya, no.',
           de: 'Alles, was an der Van-Batterie hängt, ist eine Entscheidung. Alles mit eigener nicht.',
         },
-        keys: ['moon-projector', 'touch-bag-light', 'round-led-light', 'owl-headlamp'],
+        keys: ['moon-projector', 'touch-bag-light', 'owl-headlamp'],
       },
       {
         title: { en: 'Sun and water', es: 'Sol y agua', de: 'Sonne und Wasser' },
@@ -96,11 +96,11 @@ export const GUIDES = [
       {
         title: { en: 'Keeping order in two square metres', es: 'Orden en dos metros cuadrados', de: 'Ordnung auf zwei Quadratmetern' },
         note: {
-          en: 'Everything loose becomes noise on a dirt track. Small boxes and a loop to hang things from fix most of it.',
-          es: 'Todo lo suelto se convierte en ruido por una pista de tierra. Cajitas y un lazo del que colgar cosas arreglan casi todo.',
-          de: 'Alles Lose wird auf einem Feldweg zu Geklapper. Kleine Boxen und eine Schlaufe zum Aufhängen lösen das meiste.',
+          en: 'Everything loose becomes noise on a dirt track. Small boxes and a see-through bag you can find by feel fix most of it.',
+          es: 'Todo lo suelto se convierte en ruido por una pista de tierra. Cajitas y una bolsa transparente que encuentras a tientas arreglan casi todo.',
+          de: 'Alles Lose wird auf einem Feldweg zu Geklapper. Kleine Boxen und ein durchsichtiger Beutel, den du blind findest, lösen das meiste.',
         },
-        keys: ['sim-box', 'hanging-loop-rope', 'silver-square-box', 'stash-neck-pillow'],
+        keys: ['sim-box', 'silver-square-box', 'mesh-candy-bag', 'stash-neck-pillow'],
       },
     ],
   },
