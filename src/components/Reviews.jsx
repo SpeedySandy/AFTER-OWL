@@ -20,7 +20,7 @@ export default function Reviews() {
           <p className="eyebrow">{t('reviews.eyebrow')}</p>
           <h2 id="reviews-title">{t('reviews.title')}</h2>
         </div>
-        <ul className="reviews-list">
+        <ul className="reviews-list" tabIndex={0}>
           {reviews.map(r => (
             <li key={`${r.author}-${r.text.slice(0, 20)}`} className="review">
               {r.rating && <p className="review-stars" aria-label={`${r.rating}/5`}>{stars(r.rating)}</p>}

@@ -21,7 +21,10 @@ import { clamp } from '../src/lib/text.js';
 import { GUIDES, guideItems } from '../src/data/guides.js';
 import { LEGAL_DOCS, legalEnabled } from '../src/data/legal.js';
 import { pick } from '../src/data/content.js';
-import { localizeProducts } from '../src/data/catalog-i18n.js';
+import { localizeProducts, registerProductCopy } from '../src/data/catalog-i18n.js';
+import { PRODUCT_COPY } from '../src/data/product-copy.js';
+
+registerProductCopy(PRODUCT_COPY);
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dist = path.join(root, 'dist');

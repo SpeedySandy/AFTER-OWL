@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useI18n, LANGS, LOCALES } from '../i18n/index.jsx';
+import { useI18n, LANGS, LANG_META } from '../i18n/index.jsx';
 
 export default function LanguageSwitcher({ compact = false }) {
   const { lang, setLang, t } = useI18n();
@@ -27,7 +27,7 @@ export default function LanguageSwitcher({ compact = false }) {
         aria-haspopup="listbox"
         aria-label={t('nav.language')}
       >
-        <span aria-hidden="true">{LOCALES[lang].meta.flag}</span>
+        <span className="lang-flag" aria-hidden="true">{LANG_META[lang].flag}</span>
         <span className="lang-code">{lang.toUpperCase()}</span>
         <svg viewBox="0 0 24 24" className="lang-caret" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
@@ -42,8 +42,8 @@ export default function LanguageSwitcher({ compact = false }) {
                 className={code === lang ? 'is-active' : ''}
                 onClick={() => { setLang(code); setOpen(false); }}
               >
-                <span aria-hidden="true">{LOCALES[code].meta.flag}</span>
-                {LOCALES[code].meta.name}
+                <span aria-hidden="true">{LANG_META[code].flag}</span>
+                {LANG_META[code].name}
               </button>
             </li>
           ))}
