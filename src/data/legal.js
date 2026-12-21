@@ -248,14 +248,17 @@ export const LEGAL_DOCS = [
         body: {
           en: () => [
             'Your bag, so it survives a reload. Your saved pieces. The last few products you looked at. Your language choice. And a note that you closed the announcement bar, which lasts until you close the tab.',
+            'If you arrived through one of our links (say, from our Instagram) or from a site like Google, a short tag naming that link is kept until you close the tab. It is added at the end of any WhatsApp message the site writes for you, as "(via instagram)", so we know which link brought you. You see it before sending and can delete it.',
             'All of it stays in your browser. None of it is sent to us or to anyone else, and none of it identifies you. Clearing your browser data for this site removes the lot.',
           ],
           es: () => [
             'Tu bolsa, para que sobreviva a una recarga. Las piezas que has guardado. Los últimos productos que has visto. Tu idioma. Y una nota de que cerraste la barra de aviso, que dura hasta que cierras la pestaña.',
+            'Si llegaste por uno de nuestros enlaces (por ejemplo, desde nuestro Instagram) o desde un sitio como Google, se guarda una etiqueta corta con ese enlace hasta que cierras la pestaña. Se añade al final de cualquier mensaje de WhatsApp que la web escribe por ti, como "(via instagram)", para que sepamos qué enlace te trajo. La ves antes de enviar y puedes borrarla.',
             'Todo se queda en tu navegador. Nada se nos envía a nosotros ni a nadie, y nada de eso te identifica. Si borras los datos del navegador para este sitio, desaparece todo.',
           ],
           de: () => [
             'Deine Tasche, damit sie einen Reload übersteht. Gemerkte Stücke. Die zuletzt angesehenen Produkte. Deine Sprachwahl. Und der Hinweis, dass du die Ankündigungsleiste geschlossen hast — der gilt, bis du den Tab schließt.',
+            'Wenn du über einen unserer Links (etwa von unserem Instagram) oder von einer Seite wie Google kommst, wird bis zum Schließen des Tabs ein kurzes Kürzel für diesen Link gespeichert. Es steht am Ende jeder WhatsApp-Nachricht, die die Seite für dich schreibt, als "(via instagram)", damit wir wissen, welcher Link dich hergebracht hat. Du siehst es vor dem Senden und kannst es löschen.',
             'Alles bleibt in deinem Browser. Nichts davon geht an uns oder an andere, und nichts davon identifiziert dich. Wenn du die Browserdaten für diese Seite löschst, ist alles weg.',
           ],
         },
