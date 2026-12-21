@@ -9,6 +9,13 @@ import { guideItems } from '../data/guides.js';
 
 export const SITE_URL = 'https://afterowl.shop';
 
+// Same URL scheme as the static pages (scripts/prerender.mjs): English at the
+// bare path, Spanish and German under /es and /de. The app itself still carries
+// the language as ?lang= internally, but what it tells search engines has to
+// match the files that actually exist, or the hreflang pairs don't line up.
+const langUrl = (path, lang) => `${SITE_URL}${lang === DEFAULT_LANG ? '' : `/${lang}`}${path}`;
+const OG_LOCALE = { en: 'en_GB', es: 'es_ES', de: 'de_DE' };
+
 function tag(selector, create) {
   let el = document.head.querySelector(selector);
   if (!el) {
@@ -40,8 +47,7 @@ function link(rel, href, extra = {}) {
 
 /** One canonical URL per page, plus an hreflang line per language. */
 function setUrls(path, lang) {
-  const clean = `${SITE_URL}${path}`;
-  const withLang = l => (l === DEFAULT_LANG ? clean : `${clean}?lang=${l}`);
+  const withLang = l => langUrl(path, l);
   link('canonical', withLang(lang));
   document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach(el => el.remove());
   [...LANGS, 'x-default'].forEach(l => {
@@ -77,7 +83,7 @@ export function productSchema(product, lang) {
 
   const offer = {
     '@type': 'Offer',
-    url: `${SITE_URL}/p/${product.key}${lang === DEFAULT_LANG ? '' : `?lang=${lang}`}`,
+    url: langUrl(`/p/${product.key}`, lang),
     priceCurrency: 'EUR',
     availability,
     itemCondition: 'https://schema.org/NewCondition',
@@ -105,15 +111,15 @@ export function productSchema(product, lang) {
   };
 }
 
-function breadcrumbs(product) {
+function breadcrumbs(product, lang) {
   if (!product) return null;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Shop', item: `${SITE_URL}/` },
-      { '@type': 'ListItem', position: 2, name: product.categoryLabel || product.category, item: `${SITE_URL}/#shop` },
-      { '@type': 'ListItem', position: 3, name: product.name, item: `${SITE_URL}/p/${product.key}` },
+      { '@type': 'ListItem', position: 1, name: 'AFTER OWL', item: langUrl('/', lang) },
+      { '@type': 'ListItem', position: 2, name: product.categoryLabel || product.category, item: `${langUrl('/', lang)}#shop` },
+      { '@type': 'ListItem', position: 3, name: product.name, item: langUrl(`/p/${product.key}`, lang) },
     ],
   };
 }
@@ -151,16 +157,16 @@ export function applySeo({ product, guide, legal, lang, dictMeta, products = [] 
   meta('og:title', title, 'property');
   meta('og:description', description, 'property');
   meta('og:type', product ? 'product' : 'website', 'property');
-  meta('og:locale', `${lang}_${lang.toUpperCase()}`, 'property');
+  meta('og:locale', OG_LOCALE[lang] || OG_LOCALE.en, 'property');
   meta('og:image', absolute(product?.image), 'property');
   meta('twitter:title', title);
   meta('twitter:description', description);
   meta('twitter:image', absolute(product?.image));
 
-  setUrls(product ? `/p/${product.key}` : guide ? `/guide/${guide.key}` : '/', lang);
+  setUrls(product ? `/p/${product.key}` : guide ? `/guide/${guide.key}` : legal ? `/legal/${legal.key}` : '/', lang);
 
   setJsonLd('ld-product', product ? productSchema(product, lang) : null);
-  setJsonLd('ld-breadcrumb', breadcrumbs(product));
+  setJsonLd('ld-breadcrumb', breadcrumbs(product, lang));
   // A guide is an ItemList of real products; so is the homepage.
   setJsonLd(
     'ld-itemlist',
@@ -175,7 +181,7 @@ export function applySeo({ product, guide, legal, lang, dictMeta, products = [] 
           itemListElement: guideItems(guide, products).map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: `${SITE_URL}/p/${p.key}`,
+            url: langUrl(`/p/${p.key}`, lang),
             name: p.name,
           })),
         }
@@ -187,7 +193,7 @@ export function applySeo({ product, guide, legal, lang, dictMeta, products = [] 
           itemListElement: products.slice(0, 60).map((p, i) => ({
             '@type': 'ListItem',
             position: i + 1,
-            url: `${SITE_URL}/p/${p.key}`,
+            url: langUrl(`/p/${p.key}`, lang),
             name: p.name,
           })),
         }

@@ -1270,3 +1270,11 @@ a.find-card:hover { border-color: var(--pink); transform: translateY(-3px); }
 .welcome-text a { color: var(--cyan); text-decoration: underline; text-underline-offset: 2px; }
 .welcome-btn { width: 100%; margin-top: 14px; min-height: 46px; }
 @media (max-width: 720px) { .welcome { left: 10px; right: 10px; width: auto; bottom: calc(86px + env(safe-area-inset-bottom)); } }
+
+/* Static page text written by scripts/prerender.mjs for crawlers and link
+   previews. React replaces it on mount; this only keeps the moment before that
+   readable instead of a raw unstyled list. */
+.prerender { max-width: 760px; margin: 0 auto; padding: 96px 20px 48px; color: var(--text-2); line-height: 1.6; }
+.prerender h1, .prerender h2, .prerender h3 { color: var(--text); line-height: 1.25; margin: 1.4em 0 .5em; }
+.prerender ul { padding-left: 1.2em; }
+.prerender a { color: var(--text); }

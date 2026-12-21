@@ -3,8 +3,8 @@
   <url>
     <loc>https://afterowl.shop/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -13,8 +13,8 @@
   <url>
     <loc>https://afterowl.shop/guide/festival-weekend</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/guide/festival-weekend"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/guide/festival-weekend?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/guide/festival-weekend?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/guide/festival-weekend"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/guide/festival-weekend"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/guide/festival-weekend"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -23,8 +23,8 @@
   <url>
     <loc>https://afterowl.shop/guide/van-life</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/guide/van-life"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/guide/van-life?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/guide/van-life?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/guide/van-life"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/guide/van-life"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/guide/van-life"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -33,8 +33,8 @@
   <url>
     <loc>https://afterowl.shop/guide/gifts</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/guide/gifts"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/guide/gifts?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/guide/gifts?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/guide/gifts"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/guide/gifts"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/guide/gifts"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -43,8 +43,8 @@
   <url>
     <loc>https://afterowl.shop/guide/stash-starter</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/guide/stash-starter"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/guide/stash-starter?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/guide/stash-starter?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/guide/stash-starter"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/guide/stash-starter"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/guide/stash-starter"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
@@ -53,8 +53,8 @@
   <url>
     <loc>https://afterowl.shop/legal/notice</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/legal/notice"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/legal/notice?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/legal/notice?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/legal/notice"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/legal/notice"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/legal/notice"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
@@ -63,8 +63,8 @@
   <url>
     <loc>https://afterowl.shop/legal/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/legal/privacy"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/legal/privacy?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/legal/privacy?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/legal/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/legal/privacy"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
@@ -73,8 +73,8 @@
   <url>
     <loc>https://afterowl.shop/legal/cookies</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/legal/cookies"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/legal/cookies?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/legal/cookies?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/legal/cookies"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/legal/cookies"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/legal/cookies"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
@@ -83,8 +83,8 @@
   <url>
     <loc>https://afterowl.shop/legal/terms</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://afterowl.shop/legal/terms"/>
-    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/legal/terms?lang=es"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/legal/terms?lang=de"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://afterowl.shop/es/legal/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://afterowl.shop/de/legal/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://afterowl.shop/legal/terms"/>
     <lastmod>2026-12-21</lastmod>
     <changefreq>yearly</changefreq>
