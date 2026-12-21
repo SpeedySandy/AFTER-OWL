@@ -21,6 +21,7 @@ import { clamp } from '../src/lib/text.js';
 import { GUIDES, guideItems } from '../src/data/guides.js';
 import { LEGAL_DOCS, legalEnabled } from '../src/data/legal.js';
 import { pick } from '../src/data/content.js';
+import { localizeProducts } from '../src/data/catalog-i18n.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const dist = path.join(root, 'dist');
@@ -38,6 +39,23 @@ const [shell, rows, catalog, manifest] = await Promise.all([
 ]);
 
 const products = buildProducts(rows, catalog, manifest, '/');
+
+// Product pages exist once per language: /p/<key> (English), /es/p/<key> and
+// /de/p/<key>. Link unfurlers never run JavaScript, so a ?lang= link can only
+// ever show the English preview; a path of its own can show the right words.
+// The app turns /es/p/<key> back into /p/<key>?lang=es on load (router.js).
+const productHref = (key, lang = 'en') => `${SITE}${lang === 'en' ? '' : `/${lang}`}/p/${key}`;
+const FALLBACK_TAGLINE = {
+  en: 'from AFTER OWL, Barcelona. Tested in the wild, trusted in the night.',
+  es: 'de AFTER OWL, Barcelona. Probado en la naturaleza, de confianza en la noche.',
+  de: 'von AFTER OWL, Barcelona. Draußen getestet, nachts vertraut.',
+};
+const OG_LOCALE = { en: 'en_GB', es: 'es_ES', de: 'de_DE' };
+const SHOP_LINK = {
+  en: 'AFTER OWL — the full collection',
+  es: 'AFTER OWL — toda la colección',
+  de: 'AFTER OWL — die ganze Kollektion',
+};
 
 const absolute = url => (!url ? `${SITE}/og-image.jpg` : url.startsWith('http') ? url : `${SITE}${url.startsWith('/') ? '' : '/'}${url}`);
 
@@ -59,18 +77,19 @@ function offerFor(p) {
   return { '@type': 'Offer', price: p.price, ...base };
 }
 
-function headFor(p) {
+function headFor(p, lang = 'en') {
+  const category = p.categoryLabel || p.category;
   const title = `${p.name} · AFTER OWL`;
   const description = clamp(p.description, 155)
-    || `${p.name} — ${p.category} from AFTER OWL, Barcelona. Tested in the wild, trusted in the night.`;
+    || `${p.name} — ${category} ${FALLBACK_TAGLINE[lang]}`;
   const image = absolute(p.image);
-  const url = `${SITE}/p/${p.key}`;
+  const url = productHref(p.key, lang);
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,
-    category: p.category,
+    category,
     description: clamp(p.description, 400) || description,
     image: p.images?.length ? p.images.map(absolute) : [absolute()],
     brand: { '@type': 'Brand', name: 'AFTER OWL' },
@@ -84,7 +103,7 @@ function headFor(p) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Shop', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: p.category, item: `${SITE}/#shop` },
+      { '@type': 'ListItem', position: 2, name: category, item: `${SITE}/#shop` },
       { '@type': 'ListItem', position: 3, name: p.name, item: url },
     ],
   };
@@ -93,9 +112,10 @@ function headFor(p) {
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}" />`,
     `<link rel="canonical" href="${url}" />`,
-    ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${url}${l === 'en' ? '' : `?lang=${l}`}" />`),
-    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
+    ...LANGS.map(l => `<link rel="alternate" hreflang="${l}" href="${productHref(p.key, l)}" />`),
+    `<link rel="alternate" hreflang="x-default" href="${productHref(p.key)}" />`,
     `<meta property="og:type" content="product" />`,
+    `<meta property="og:locale" content="${OG_LOCALE[lang]}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:title" content="${esc(title)}" />`,
     `<meta property="og:description" content="${esc(description)}" />`,
@@ -115,16 +135,16 @@ function headFor(p) {
  * A crawler-visible summary of the product inside #root. React replaces it on
  * mount, so a visitor never sees it — but a bot that doesn't run JS does.
  */
-function bodyFor(p) {
+function bodyFor(p, lang = 'en') {
   const price = p.price == null ? '' : `<p>€${p.price}${p.priceMax != null && p.priceMax !== p.price ? ` – €${p.priceMax}` : ''}</p>`;
   return [
     '<article>',
     `<h1>${esc(p.name)}</h1>`,
-    `<p>${esc(p.category)}</p>`,
+    `<p>${esc(p.categoryLabel || p.category)}</p>`,
     price,
     p.image ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" width="600" height="600" />` : '',
     p.description ? `<p>${esc(p.description.replace(/\s+/g, ' ').trim())}</p>` : '',
-    '<p><a href="/">AFTER OWL — the full collection</a></p>',
+    `<p><a href="/${lang === 'en' ? '' : `?lang=${lang}`}">${SHOP_LINK[lang]}</a></p>`,
     '</article>',
   ].filter(Boolean).join('');
 }
@@ -133,16 +153,19 @@ function bodyFor(p) {
 const STRIP = /\s*(<title>[\s\S]*?<\/title>|<meta name="description"[^>]*>|<link rel="canonical"[^>]*>|<meta property="og:(?:type|url|title|description|image)"[^>]*>|<meta name="twitter:(?:card|title|description|image)"[^>]*>)/g;
 
 let written = 0;
-for (const p of products) {
-  const html = shell
-    .replace(STRIP, '')
-    .replace('</head>', `  ${headFor(p)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${bodyFor(p)}</div>`);
+for (const lang of LANGS) {
+  for (const p of localizeProducts(products, lang)) {
+    const html = shell
+      .replace(STRIP, '')
+      .replace('<html lang="en">', `<html lang="${lang}">`)
+      .replace('</head>', `  ${headFor(p, lang)}\n  </head>`)
+      .replace('<div id="root"></div>', `<div id="root">${bodyFor(p, lang)}</div>`);
 
-  const dir = path.join(dist, 'p', p.key);
-  await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(path.join(dir, 'index.html'), html);
-  written += 1;
+    const dir = lang === 'en' ? path.join(dist, 'p', p.key) : path.join(dist, lang, 'p', p.key);
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(path.join(dir, 'index.html'), html);
+    written += 1;
+  }
 }
 
 // ── Guides ──────────────────────────────────────────────────────────────────
@@ -211,7 +234,7 @@ for (const guide of GUIDES) {
   guidesWritten += 1;
 }
 
-console.log(`prerender: ${written} product pages and ${guidesWritten} guides written to dist/`);
+console.log(`prerender: ${written} product pages (EN/ES/DE) and ${guidesWritten} guides written to dist/`);
 
 // ── Legal pages ─────────────────────────────────────────────────────────────
 // Static, rarely read, but they have to exist as real URLs: a deep link to the

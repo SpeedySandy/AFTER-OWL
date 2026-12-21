@@ -23,8 +23,15 @@ export function legalPath(key) {
   return `${BASE}${LEGAL_PREFIX}/${key}`;
 }
 
-export function productUrl(key, origin = window.location.origin) {
-  return `${origin}${productPath(key)}`;
+// Spanish and German product pages also exist as static files at /es/p/<key>
+// and /de/p/<key> (scripts/prerender.mjs), so a shared link unfurls in the
+// right language. Inside the app the language still travels as ?lang=.
+export const LANG_PREFIXES = ['es', 'de'];
+
+/** The link to share: /es/p/<key> or /de/p/<key> when browsing in ES/DE. */
+export function productUrl(key, origin = window.location.origin, lang = 'en') {
+  const prefix = LANG_PREFIXES.includes(lang) ? `${BASE}${lang}/` : BASE;
+  return `${origin}${prefix}${PRODUCT_PREFIX}/${key}`;
 }
 
 /** Current route: { name: 'home' } or { name: 'product', key }. */
@@ -80,6 +87,14 @@ export function restoreDeepLink() {
     const [path, query = ''] = search.slice(2).split('&?');
     const clean = `${BASE}${path.replace(/~and~/g, '&')}`.replace(/\/{2,}/g, '/');
     window.history.replaceState({}, '', clean + (query ? `?${query.replace(/~and~/g, '&')}` : '') + window.location.hash);
+  }
+  // "/es/p/fire-leash" → "/p/fire-leash?lang=es"
+  const prefixed = window.location.pathname.match(new RegExp(`^${BASE}(${LANG_PREFIXES.join('|')})(/.*)?$`));
+  if (prefixed) {
+    const url = new URL(window.location.href);
+    url.pathname = `${BASE}${(prefixed[2] || '/').replace(/^\/+/, '')}`;
+    url.searchParams.set('lang', prefixed[1]);
+    window.history.replaceState({}, '', url.pathname + url.search + url.hash);
     return;
   }
   const route = parseLocation();

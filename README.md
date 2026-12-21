@@ -88,8 +88,13 @@ is remembered per device and carried in `?lang=`. Product names, descriptions,
 materials and variant labels are translated in `src/data/catalog-i18n.js`, keyed by
 product key; a product with no entry there shows its English copy from
 `catalog.json`. WhatsApp order messages always use the English catalog name so they
-match the sheet. Sizes, weights and variant options (from the sheet) are not
-translated.
+match the sheet. Sizes, weights, category labels and variant options (from the
+sheet) are translated for display there too; the English values stay the internal
+keys, so the bag, stock matching and order messages are unaffected.
+
+Every product page is prerendered three times: `/p/<key>`, `/es/p/<key>` and
+`/de/p/<key>`, so a shared link unfurls in the language it was shared from. The
+app turns `/es/p/<key>` into `/p/<key>?lang=es` on load.
 
 ## Deploying
 

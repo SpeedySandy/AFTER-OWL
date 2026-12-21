@@ -3,7 +3,8 @@ import { createPortal } from 'react-dom';
 import Icon from './Icon.jsx';
 import { lockScroll } from '../lib/scrollLock.js';
 import { INSTAGRAM_URL, INSTAGRAM_DM_URL, WHATSAPP_NUMBER, whatsappUrl } from '../config.js';
-import { useT } from '../i18n/index.jsx';
+import { useI18n } from '../i18n/index.jsx';
+import { categoryLabel } from '../data/catalog-i18n.js';
 import LanguageSwitcher from './LanguageSwitcher.jsx';
 
 const BASE = import.meta.env.BASE_URL;
@@ -12,7 +13,7 @@ export default function Header({
   bagCount = 0, onOpenBag, onHome,
   categories = [], collections = [], onShop,
 }) {
-  const t = useT();
+  const { t, lang } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState(null);       // 'shop' | 'about' | null (desktop)
   const [drawer, setDrawer] = useState(false);  // phone menu
@@ -59,7 +60,7 @@ export default function Header({
         <ul className="mega-cats">
           <li><button onClick={() => go({ category: 'All' })}><span>{t('nav.allProducts')}</span><span className="mega-count">{categories[0]?.count}</span></button></li>
           {categories.slice(1).map(c => (
-            <li key={c.name}><button onClick={() => go({ category: c.name })}><span>{c.name}</span><span className="mega-count">{c.count}</span></button></li>
+            <li key={c.name}><button onClick={() => go({ category: c.name })}><span>{categoryLabel(c.name, lang)}</span><span className="mega-count">{c.count}</span></button></li>
           ))}
         </ul>
       </div>

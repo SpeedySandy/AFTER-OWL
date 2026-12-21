@@ -19,9 +19,17 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SITE = 'https://afterowl.shop';
 const LANGS = ['en', 'es', 'de'];
 
+// Products have a static page per language (/es/p/<key>, /de/p/<key>); other
+// pages switch language with ?lang=.
+function altHref(loc, lang) {
+  if (lang === 'en') return loc;
+  const product = loc.match(/^(https?:\/\/[^/]+)\/p\/(.+)$/);
+  return product ? `${product[1]}/${lang}/p/${product[2]}` : `${loc}?lang=${lang}`;
+}
+
 function urlEntry(loc, { priority, changefreq, lastmod }) {
   const alternates = LANGS.map(
-    l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${loc}${l === 'en' ? '' : `?lang=${l}`}"/>`
+    l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${altHref(loc, l)}"/>`
   );
   return [
     '  <url>',

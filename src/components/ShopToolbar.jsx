@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { SORT_OPTIONS } from '../lib/products.js';
 import { useI18n } from '../i18n/index.jsx';
+import { categoryLabel } from '../data/catalog-i18n.js';
 import Icon from './Icon.jsx';
 
 export default function ShopToolbar({
@@ -9,7 +10,7 @@ export default function ShopToolbar({
   savedOnly, onToggleSavedOnly, savedCount = 0,
   inStockOnly, onToggleInStock, resultCount, onClear, filtered, onSurprise,
 }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const searchRef = useRef(null);
 
   // Press "/" anywhere (outside a text field) to jump into the search box.
@@ -115,7 +116,7 @@ export default function ShopToolbar({
             className={`chip ${category === c.name ? 'is-active' : ''}`}
             onClick={() => onCategory(category === c.name ? 'All' : c.name)}
           >
-            {c.name}<span className="chip-count">{c.count}</span>
+            {categoryLabel(c.name, lang)}<span className="chip-count">{c.count}</span>
           </button>
         ))}
       </div>

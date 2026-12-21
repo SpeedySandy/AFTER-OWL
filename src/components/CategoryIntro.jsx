@@ -1,5 +1,6 @@
 import { categoryIntro, collectionIntro } from '../data/content.js';
 import { useI18n } from '../i18n/index.jsx';
+import { categoryLabel } from '../data/catalog-i18n.js';
 
 /**
  * A paragraph above the grid when a category or collection is selected.
@@ -10,7 +11,7 @@ import { useI18n } from '../i18n/index.jsx';
 export default function CategoryIntro({ category, collectionKey }) {
   const { t, lang } = useI18n();
 
-  const heading = collectionKey ? t(`collections.${collectionKey}.title`) : category;
+  const heading = collectionKey ? t(`collections.${collectionKey}.title`) : categoryLabel(category, lang);
   const short = collectionKey ? t(`collections.${collectionKey}.text`) : null;
   const long = collectionKey ? collectionIntro(collectionKey, lang) : categoryIntro(category, lang);
 

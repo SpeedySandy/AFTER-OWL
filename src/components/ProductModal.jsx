@@ -95,7 +95,7 @@ export default function ProductModal({ product, products = [], sequence = [], ba
     : `${INSTAGRAM_DM_URL}?text=${encodeURIComponent(interest)}`;
 
   const share = async () => {
-    const url = productUrl(key);
+    const url = productUrl(key, window.location.origin, lang);
     try {
       if (navigator.share) await navigator.share({ title: name, url });
       else await navigator.clipboard.writeText(url);
@@ -161,7 +161,7 @@ export default function ProductModal({ product, products = [], sequence = [], ba
 
         <div className="modal-body">
           <p className="modal-eyebrow">
-            {category}
+            {product.categoryLabel || category}
             {isNew && <span className="badge badge-new">{t('card.new')}</span>}
             {limited ? (
               <span className="badge badge-limited">{t('card.limited')}</span>
@@ -197,17 +197,17 @@ export default function ProductModal({ product, products = [], sequence = [], ba
 
           {variants.length > 0 && (
             <div className="variants">
-              <p className="variants-label">{variantLabel || t('card.option')}: <strong>{variant?.name}</strong></p>
+              <p className="variants-label">{variantLabel || t('card.option')}: <strong>{variant?.label || variant?.name}</strong></p>
               <div className="variants-list">
                 {variants.map(v => (
                   <button
                     key={v.name}
-                    className={`variant ${v === variant ? 'is-active' : ''} ${v.stock === 0 ? 'is-soldout' : ''}`}
+                    className={`variant ${v.name === variant?.name ? 'is-active' : ''} ${v.stock === 0 ? 'is-soldout' : ''}`}
                     onClick={() => pickVariant(v)}
-                    aria-pressed={v === variant}
+                    aria-pressed={v.name === variant?.name}
                   >
                     {v.gradient && <span className="swatch" style={{ background: v.gradient }} />}
-                    {v.name}
+                    {v.label || v.name}
                     {v.stock === 0 && <span className="variant-note">{t('card.soldOut').toLowerCase()}</span>}
                   </button>
                 ))}

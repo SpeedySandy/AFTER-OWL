@@ -122,7 +122,7 @@ export default function BagDrawer({ open, items, products, onClose, onSelect }) 
                   )}
                   <div className="drawer-line-body">
                     <p className="drawer-line-name">{line.bundle ? pick(line.bundle.title, lang) : line.product.name}</p>
-                    {line.variant && <p className="drawer-line-variant">{line.variant.name}</p>}
+                    {line.variant && <p className="drawer-line-variant">{line.variant.label || line.variant.name}</p>}
                     {line.bundle && (
                       <p className="drawer-line-variant">{line.bundle.items.map(p => p.name).join(' · ')}</p>
                     )}

@@ -36,7 +36,7 @@ export default function CrewBag({ products, onOpenBag }) {
       <p id="crew-bag-title" className="crew-bag-title"><Icon name="crew" /> {t('crew.title', { count })}</p>
       <ul className="crew-bag-list">
         {lines.slice(0, 4).map(l => (
-          <li key={`${l.key}-${l.variant?.name || ''}`}>{l.qty}× {l.product.name}{l.variant ? ` (${l.variant.name})` : ''}</li>
+          <li key={`${l.key}-${l.variant?.name || ''}`}>{l.qty}× {l.product.name}{l.variant ? ` (${l.variant.label || l.variant.name})` : ''}</li>
         ))}
         {lines.length > 4 && <li>…</li>}
       </ul>

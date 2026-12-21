@@ -79,6 +79,112 @@ export const VARIANT_LABELS = {
   'Option': { es: 'Opción', de: 'Option' },
 };
 
+/** Category labels. The English name stays the internal key everywhere else. */
+export const CATEGORY_LABELS = {
+  'Handmade Limited Edition': { es: 'Edición limitada hecha a mano', de: 'Handgemacht & limitiert' },
+  'Sets': { es: 'Sets', de: 'Sets' },
+  'Tubes': { es: 'Tubos', de: 'Röhrchen' },
+  'Cards': { es: 'Tarjetas', de: 'Karten' },
+  'Dispenser': { es: 'Dosificadores', de: 'Spender' },
+  'Spoons': { es: 'Cucharillas', de: 'Löffel' },
+  'Tools': { es: 'Herramientas', de: 'Tools' },
+  'Mirror': { es: 'Espejos', de: 'Spiegel' },
+  'Secret Stash': { es: 'Secret Stash', de: 'Secret Stash' },
+  'Festival & Clubbing Gear': { es: 'Equipo de festival y club', de: 'Festival- & Club-Gear' },
+  'Bags': { es: 'Bolsas', de: 'Taschen' },
+  'Accessories': { es: 'Accesorios', de: 'Accessoires' },
+  'Clothing': { es: 'Ropa', de: 'Kleidung' },
+  'Caps & Hats': { es: 'Gorras y sombreros', de: 'Caps & Hüte' },
+  'Lights': { es: 'Luces', de: 'Lichter' },
+  'Other': { es: 'Otros', de: 'Sonstiges' },
+};
+
+export function categoryLabel(category, lang) {
+  return (lang !== 'en' && CATEGORY_LABELS[category]?.[lang]) || category;
+}
+
+/**
+ * Variant options come from the sheet ("82 mm · Round top · Black"). The sheet
+ * value stays the variant's name, because the bag, order messages and stock
+ * matching all key off it; only the label on the button is translated, piece by
+ * piece between the " · " separators. Unknown pieces stay as they are.
+ */
+export const OPTION_WORDS = {
+  'Black': { es: 'Negro', de: 'Schwarz' },
+  'White': { es: 'Blanco', de: 'Weiß' },
+  'Blue': { es: 'Azul', de: 'Blau' },
+  'Brown': { es: 'Marrón', de: 'Braun' },
+  'Gold': { es: 'Dorado', de: 'Gold' },
+  'Green': { es: 'Verde', de: 'Grün' },
+  'Grey': { es: 'Gris', de: 'Grau' },
+  'Leopard': { es: 'Leopardo', de: 'Leopard' },
+  'Lila': { es: 'Lila', de: 'Lila' },
+  'Pink': { es: 'Rosa', de: 'Rosa' },
+  'Purple': { es: 'Morado', de: 'Lila' },
+  'Red': { es: 'Rojo', de: 'Rot' },
+  'Silver': { es: 'Plata', de: 'Silber' },
+  'Rainbow': { es: 'Arcoíris', de: 'Regenbogen' },
+  'Flat top': { es: 'Punta plana', de: 'Flache Spitze' },
+  'Round top': { es: 'Punta redonda', de: 'Runde Spitze' },
+  'Big': { es: 'Grande', de: 'Groß' },
+  'Small': { es: 'Pequeño', de: 'Klein' },
+  'Classic': { es: 'Clásico', de: 'Classic' },
+  'Personalised': { es: 'Personalizada', de: 'Personalisiert' },
+  'Summer': { es: 'Verano', de: 'Sommer' },
+  'Winter Fleece': { es: 'Forro polar de invierno', de: 'Winter-Fleece' },
+  // Edition names (Shop Edition, The Good One, Budget Buddy) and sizes (S, M, L, XL) stay as they are.
+};
+
+/** Decimal point → comma for Spanish and German: "7.5 cm" → "7,5 cm". */
+const decimalComma = s => s.replace(/(\d)\.(\d)/g, '$1,$2');
+
+export function optionLabel(value, lang) {
+  if (!value || lang === 'en') return value;
+  return decimalComma(value.split(' · ').map(part => OPTION_WORDS[part]?.[lang] || part).join(' · '));
+}
+
+/**
+ * Size and weight text. Whole phrases first; anything not listed keeps its
+ * words and only gets the decimal comma. The numbers are never touched, so a
+ * size fixed in catalog.json shows up here unchanged.
+ */
+export const MEASURE_PHRASES = {
+  'Car key format': { es: 'Formato llave de coche', de: 'Autoschlüssel-Format' },
+  'Flat pocket format': { es: 'Formato de bolsillo plano', de: 'Flaches Taschenformat' },
+  'Handheld': { es: 'De mano', de: 'Handlich' },
+  'Keychain format': { es: 'Formato llavero', de: 'Schlüsselanhänger-Format' },
+  'Large jar format': { es: 'Formato bote grande', de: 'Großes Döschen-Format' },
+  'Large pocket format': { es: 'Formato de bolsillo grande', de: 'Großes Taschenformat' },
+  'Large tote': { es: 'Tote grande', de: 'Große Tote' },
+  'Micro format': { es: 'Formato micro', de: 'Mikroformat' },
+  'One size': { es: 'Talla única', de: 'Einheitsgröße' },
+  'One size, adjustable': { es: 'Talla única, ajustable', de: 'Einheitsgröße, verstellbar' },
+  'Pendant format': { es: 'Formato colgante', de: 'Anhänger-Format' },
+  'Pocket format': { es: 'Formato de bolsillo', de: 'Taschenformat' },
+  'Round plate': { es: 'Plancha redonda', de: 'Runde Platte' },
+  'Square plate': { es: 'Plancha cuadrada', de: 'Quadratische Platte' },
+  'Small': { es: 'Pequeño', de: 'Klein' },
+};
+
+const MEASURE_WORDS = [
+  [/(~?[\d.,]+\s?cm) chain\b/, { es: 'cadena de $1', de: '$1 Kette' }],
+  [/^(~?[\d.,]+\s?cm) tubes$/, { es: 'tubos de $1', de: '$1 Röhrchen' }],
+  [/\bcollapsed\b/, { es: 'cerrado', de: 'eingefahren' }],
+  [/\bopen\b/, { es: 'abierto', de: 'offen' }],
+  [/\bPendant\b/, { es: 'Colgante', de: 'Anhänger' }],
+  [/\bchain\b/, { es: 'cadena', de: 'Kette' }],
+  [/\bor\b/, { es: 'o', de: 'oder' }],
+];
+
+export function localizeMeasure(text, lang) {
+  if (!text || lang === 'en') return text;
+  const phrase = MEASURE_PHRASES[text.trim()]?.[lang];
+  if (phrase) return phrase;
+  let out = text;
+  for (const [re, words] of MEASURE_WORDS) out = out.replace(new RegExp(re, 'g'), words[lang]);
+  return decimalComma(out);
+}
+
 /** Names and descriptions, per product key. */
 export const PRODUCT_COPY = {
   'gold-leaf-box': {
@@ -2829,16 +2935,18 @@ export function localizeProduct(product, lang) {
   const variantLabel = product.variantLabel
     ? VARIANT_LABELS[product.variantLabel]?.[lang] || product.variantLabel
     : product.variantLabel;
-  if (!copy.name && !copy.description && materials === product.materials && variantLabel === product.variantLabel) {
-    return product;
-  }
   return {
     ...product,
     nameEn: product.nameEn || product.name,
     name: copy.name || product.name,
     description: copy.description || product.description,
     materials,
+    size: localizeMeasure(product.size, lang),
+    weight: localizeMeasure(product.weight, lang),
     variantLabel,
+    categoryLabel: categoryLabel(product.category, lang),
+    // `name` stays the sheet value (bag, messages, stock); `label` is what's shown.
+    variants: product.variants.map(v => ({ ...v, label: optionLabel(v.name, lang) })),
     alt: copy.name && product.alt ? product.alt.replace(product.name, copy.name) : product.alt,
     // keep the English words searchable too, so "mirror" still finds "Espejo"
     searchText: [product.searchText, norm(copy.name), norm(copy.description), norm(materials)].filter(Boolean).join(' '),
