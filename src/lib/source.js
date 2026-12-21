@@ -21,7 +21,6 @@ const REFERRERS = [
   ['fb.', 'facebook'],
   ['whatsapp', 'whatsapp'],
   ['wa.me', 'whatsapp'],
-  ['etsy', 'etsy'],
   ['google', 'google'],
   ['bing', 'bing'],
   ['duckduckgo', 'duckduckgo'],
